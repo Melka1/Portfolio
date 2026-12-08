@@ -140,7 +140,7 @@ export const Intro = styled.div`
 
 export const CardInfo = styled.p`
   width: 100%;
-  padding: 0 24px 20px;
+  padding: 0 24px 2em;
   color: ${(props) => props.theme.colors.textMuted};
   font-size: 1.6rem;
   line-height: 1.6;
@@ -150,11 +150,26 @@ export const CardInfo = styled.p`
   overflow-wrap: break-word;
 
   /* Cards in a row share a height, so one long description would stretch
-     its whole row and leave the others half empty. Cap the teaser. */
-  display: -webkit-box;
-  -webkit-line-clamp: 9;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+     its whole row and leave the others half empty. Cap it and scroll the
+     rest; ProjectCard auto-scrolls it on hover. */
+  flex-shrink: 0;
+  max-height: 16.4em;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  /* Fade the cut-off line. The bottom padding matches the fade, so the last
+     line is fully visible once scrolled to the end. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2em), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2em), transparent);
+
+  &:focus-visible {
+    outline: 2px solid ${(props) => props.theme.colors.cyan};
+    outline-offset: -2px;
+  }
 `;
 
 /* Pushes the stack + links block to the bottom so cards with shorter

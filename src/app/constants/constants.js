@@ -11,7 +11,7 @@ export const projects = [
   {
     title: 'GoJegna Workout Tracker',
     description:
-      'A workout tracker for building and customizing training programs, logging strength, bodyweight, and cardio sessions, and reviewing progress with exercise charts, a workout calendar, and weekly summaries. It suggests next weights and reps, includes rest timers and exercise demo videos, and supports account-based cloud sync and sharing programs or workout sets. Jegna, its AI trainer, uses the Gemini API to build programs and coach from your training history, through a Cloud Functions proxy that keeps the API key off the device and enforces per-user quotas.',
+      'An offline-first workout tracker, built with Flutter, for planning programs, logging strength and cardio, and knowing what to lift next. It suggests weights and reps from past performance, tracks outdoor activities with GPS route maps, and charts progress over time. Android home screen widgets start a workout or run in one tap. Jegna, its Gemini-powered AI trainer, builds programs around your goals and gym equipment, reviews each training week, and checks lifting form using still frames from set videos, so the video itself never leaves the phone. Firebase handles optional accounts and cloud sync, while a Cloud Functions proxy keeps the API key off the device and enforces per-user quotas.',
     image: '/images/gojegna-card.jpg',
     tags: ['Android', 'Flutter', 'Gemini API', 'Firebase', 'Cloud Functions', 'Bloc'],
     visit: 'https://play.google.com/store/apps/details?id=com.melkatole1.getjacked',
